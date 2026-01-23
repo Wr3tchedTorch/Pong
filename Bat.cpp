@@ -37,6 +37,27 @@ void Bat::stopRight()
 	m_MovingRight = false;
 }
 
+void Bat::Process()
+{
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Right))
+	{
+		moveRight();
+	}
+	else
+	{
+		stopRight();
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scancode::Left))
+	{
+		moveLeft();
+	}
+	else
+	{
+		stopLeft();
+	}
+}
+
 void Bat::PhysicsProcess(float delta)
 {
 	std::cout << "moving right: " << m_MovingRight << ", moving left: " << m_MovingLeft << "\n";

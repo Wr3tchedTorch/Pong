@@ -22,8 +22,7 @@ public:
 	void stopLeft();
 	void stopRight();
 
-	void stopMoving();
-
+	void Process();
 	void PhysicsProcess(float delta);
 };
 

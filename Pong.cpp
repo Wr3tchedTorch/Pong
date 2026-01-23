@@ -11,11 +11,13 @@ int main()
     sf::RenderWindow window(vm, "Pong by Eric");
     window.setKeyRepeatEnabled(false);
 
-    Bat bat({ WINDOW_WIDTH / 2.0f, WINDOW_HEIGHT / 2.0f });
+    Bat bat({ WINDOW_WIDTH / 2.0f, WINDOW_HEIGHT - 20.0f });
 
     sf::Font mainFont("fonts/DS-DIGI.TTF");
-    sf::Text scoreText(mainFont, "SCORE: 0");
-    scoreText.setPosition({ 20.0f, 20.0f });
+    sf::Text scoreText(mainFont, "SCORE: 0  LIVES: 3");
+    scoreText.setPosition({ 80.0f, 80.0f });
+    scoreText.setCharacterSize(100);
+    scoreText.setFillColor(sf::Color::White);
 
     int score = 0;
 
@@ -28,38 +30,6 @@ int main()
             {
                 window.close();
             }
-            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>())
-            {
-                bool moveRight = keyPressed->scancode == sf::Keyboard::Scancode::Right ||
-                                 keyPressed->scancode == sf::Keyboard::Scancode::D;
-                if (moveRight)
-                {
-                    bat.moveRight();
-                }
-
-                bool moveLeft = keyPressed->scancode == sf::Keyboard::Scancode::Left ||
-                                keyPressed->scancode == sf::Keyboard::Scancode::A;
-                if (moveLeft)
-                {
-                    bat.moveLeft();
-                }
-            }
-            if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>())
-            {
-                bool moveRight = keyReleased->scancode == sf::Keyboard::Scancode::Right ||
-                                 keyReleased->scancode == sf::Keyboard::Scancode::D;
-                if (moveRight)
-                {
-                    bat.stopRight();
-                }
-
-                bool moveLeft = keyReleased->scancode == sf::Keyboard::Scancode::Left ||
-                                keyReleased->scancode == sf::Keyboard::Scancode::A;
-                if (moveLeft)
-                {
-                    bat.stopLeft();
-                }
-            }
         }
 
         sf::Time deltaTime = clock.restart();
@@ -69,12 +39,13 @@ int main()
         {
             window.close();
         }
-
         window.clear();
 
+        bat.Process();
         bat.PhysicsProcess(delta);
 
         window.draw(bat.getShape());
+        window.draw(scoreText);
 
         window.display();
     }
