@@ -1,0 +1,23 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+
+class Ball
+{
+private:
+	sf::RectangleShape m_Shape;
+	
+	float m_Speed = 300.0f;
+	float m_DirectionX = .2f;
+	float m_DirectionY = .2f;
+
+public:
+	Ball(sf::Vector2f startPosition);
+	const sf::RectangleShape& getShape();
+	float getVelocityX();
+
+	void reboundBottom();
+	void reboundBatOrTop();
+	void reboundSides();
+
+	void PhysicsProcess(float delta);
+};

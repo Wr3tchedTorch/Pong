@@ -1,5 +1,6 @@
 #include "Bat.h"
 #include <iostream>
+#include "Ball.h"
 
 Bat::Bat(float startX, float startY)
 {
