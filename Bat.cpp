@@ -4,7 +4,7 @@
 
 Bat::Bat(float startX, float startY)
 {
-	m_Shape.setSize({50, 2});
+	m_Shape.setSize({100, 10});
 	m_Shape.setPosition({startX, startY});
 }
 

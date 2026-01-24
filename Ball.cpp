@@ -2,7 +2,7 @@
 
 Ball::Ball(sf::Vector2f startPosition)
 {
-	m_Shape.setSize({ 10, 10 });
+	m_Shape.setSize({ 20, 20 });
 	m_Shape.setPosition(startPosition);
 }
 
@@ -19,17 +19,23 @@ const sf::RectangleShape& Ball::getShape()
 void Ball::reboundBottom()
 {
 	m_Shape.setPosition({ 500, 0 });
-	m_DirectionY = -m_DirectionY;
 }
 
 void Ball::reboundBatOrTop()
 {
 	m_DirectionY = -m_DirectionY;
+	m_Speed *= 1.1f;
 }
 
 void Ball::reboundSides()
 {
 	m_DirectionX = -m_DirectionX;
+	m_Speed *= 1.1f;
+}
+
+void Ball::resetSpeed()
+{
+	m_Speed = m_MaxSpeed;
 }
 
 void Ball::PhysicsProcess(float delta)
