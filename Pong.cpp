@@ -1,10 +1,8 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "Bat.h"
 #include "Ball.h"
-
-const unsigned int WINDOW_WIDTH = 1920;
-const unsigned int WINDOW_HEIGHT = 1080;
 
 const unsigned int MAX_LIVES = 3;
 
@@ -12,11 +10,14 @@ void SetHUDText(std::string);
 
 int main()
 {
-    sf::VideoMode vm({ WINDOW_WIDTH, WINDOW_HEIGHT });
-    sf::RenderWindow window(vm, "Pong by Eric");
+    sf::VideoMode vm = sf::VideoMode::getDesktopMode();    
+    sf::RenderWindow window(vm, "Pong by Eric", sf::Style::Default, sf::State::Fullscreen);
     window.setKeyRepeatEnabled(false);
 
-    Bat bat({ WINDOW_WIDTH / 2.0f, WINDOW_HEIGHT - 20.0f });
+    const int WINDOW_WIDTH  = vm.size.x;
+    const int WINDOW_HEIGHT = vm.size.y;
+
+    Bat bat({ WINDOW_WIDTH / 2.0f, WINDOW_HEIGHT - 50.0f });
     Ball ball({ WINDOW_WIDTH / 2.0f, 0.0f });
 
     sf::Font mainFont("fonts/DS-DIGI.TTF");
@@ -25,8 +26,17 @@ int main()
     scoreText.setCharacterSize(100);
     scoreText.setFillColor(sf::Color::White);
 
+    sf::SoundBuffer scoredBuffer("sounds/scored.wav");
+    sf::Sound scoredSound(scoredBuffer);
+
+    sf::SoundBuffer lostBuffer("sounds/lost.wav");
+    sf::Sound lostSound(lostBuffer);
+
+    sf::SoundBuffer hitBuffer("sounds/hit_1.wav");
+    sf::Sound hitSound(hitBuffer);
+
     int score = 0;
-    int lives = MAX_LIVES;
+    int lives = MAX_LIVES;    
 
     sf::Clock clock;
     while (window.isOpen())
@@ -58,6 +68,7 @@ int main()
             ball.reboundBottom();
 
             lives--;
+            lostSound.play();
             if (lives <= 0)
             {
                 score = 0;
@@ -72,6 +83,8 @@ int main()
         
         if (ballBounds.position.y < 0)
         {
+            scoredSound.play();
+
             score++;
             ball.reboundBatOrTop();
 
@@ -83,11 +96,15 @@ int main()
             ballBounds.position.x + ballBounds.size.x > WINDOW_WIDTH)
         {
             ball.reboundSides();
+            
+            hitSound.play();
         }
 
         if (ballBounds.findIntersection(bat.getGlobalBounds()))
         {
             ball.reboundBatOrTop();
+
+            hitSound.play();
         }
 
         window.draw(bat.getShape());
